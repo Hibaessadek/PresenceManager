@@ -93,7 +93,7 @@ class DashboardActivity : AppCompatActivity() {
         val message = """
             Application : PrésenceManager
             Version : 1.0
-            Développeur : NOM_PRENOM
+            Développeur : Hibatallah Essdek
             GitHub : https://github.com/VOTRE_IDENTIFIANT/PresenceManager
         """.trimIndent()
 
