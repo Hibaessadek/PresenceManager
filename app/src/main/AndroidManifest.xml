@@ -11,6 +11,8 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.PresenceManager">
+
+        <!-- Activité de lancement (TP01) -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -21,6 +23,26 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Tableau de bord (TP02) -->
+        <activity
+            android:name=".DashboardActivity"
+            android:exported="false" />
+
+        <!-- Les 4 fonctionnalités (TP03) -->
+        <activity
+            android:name=".GroupesActivity"
+            android:exported="false" />
+        <activity
+            android:name=".AppelActivity"
+            android:exported="false" />
+        <activity
+            android:name=".HistoriqueActivity"
+            android:exported="false" />
+        <activity
+            android:name=".StatistiquesActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>
