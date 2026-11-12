@@ -139,10 +139,10 @@ PresenceManager/
 ## 6. Galerie des captures d'écran
 
 ### TP1 — Écran d'accueil
-![TP1 - Écran d'accueil](screenshots/TP1/accueil.png)
+*(Capture affichée dans la section TP1 ci-dessus)*
 
 ### TP2 — Tableau de bord
-![TP2 - Tableau de bord](screenshots/TP2/dashboard.png)
+*(Capture affichée dans la section TP2 ci-dessus)*
 
 ### TP3 — Navigation & Événements
 *(Emplacement réservé : `screenshots/TP3/navigation.png`, `screenshots/TP3/a_propos.png`, `screenshots/TP3/developpeur.png`)*
