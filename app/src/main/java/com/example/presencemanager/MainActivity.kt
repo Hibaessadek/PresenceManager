@@ -31,7 +31,7 @@ class MainActivity : AppCompatActivity() {
         val message = """
             Application : PrésenceManager
             Version : 1.0
-            Développeur : Hibaessadek
+            Développeur : Hiba Essadek
             GitHub : https://github.com/Hibaessadek/PresenceManager
         """.trimIndent()
 
