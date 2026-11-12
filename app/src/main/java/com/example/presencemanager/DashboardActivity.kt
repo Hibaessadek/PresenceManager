@@ -6,15 +6,22 @@ import android.os.Bundle
 import android.text.method.LinkMovementMethod
 import android.text.util.Linkify
 import android.view.GestureDetector
+import android.view.Menu
+import android.view.MenuItem
 import android.view.MotionEvent
+import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.view.ActionMode
+import androidx.appcompat.widget.PopupMenu
 import com.google.android.material.card.MaterialCardView
 
 class DashboardActivity : AppCompatActivity() {
+
+    private var actionMode: ActionMode? = null
 
     @SuppressLint("ClickableViewAccessibility")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -28,7 +35,10 @@ class DashboardActivity : AppCompatActivity() {
         val imgProfil = findViewById<ImageView>(R.id.imgProfil)
         val txtFooterDashboard = findViewById<TextView>(R.id.txtFooterDashboard)
 
-        // Clics simples sur les quatre cartes
+        val btnCab = findViewById<Button>(R.id.btnCab)
+        val btnPopup = findViewById<Button>(R.id.btnPopup)
+
+        // Clics simples sur les quatre cartes (TP03)
         cardGroupes.setOnClickListener {
             val intent = Intent(this, GroupesActivity::class.java)
             startActivity(intent)
@@ -49,7 +59,7 @@ class DashboardActivity : AppCompatActivity() {
             startActivity(intent)
         }
 
-        // Appui long sur deux cartes uniquement
+        // Appui long sur deux cartes uniquement (TP03)
         cardGroupes.setOnLongClickListener {
             Toast.makeText(this, "Groupes : sélectionner ou consulter les groupes", Toast.LENGTH_SHORT).show()
             true
@@ -60,7 +70,7 @@ class DashboardActivity : AppCompatActivity() {
             true
         }
 
-        // Double-clic sur l'icône du profil
+        // Double-clic sur l'icône du profil (TP03)
         val gestureDetector = GestureDetector(this, object : GestureDetector.SimpleOnGestureListener() {
             override fun onDown(e: MotionEvent): Boolean {
                 return true
@@ -71,6 +81,7 @@ class DashboardActivity : AppCompatActivity() {
                     .setTitle("À propos de PrésenceManager")
                     .setMessage("Application de gestion des présences — Version 1.0")
                     .setPositiveButton("OK", null)
+                    .setNegativeButton("Annuler", null)
                     .show()
                 return true
             }
@@ -83,9 +94,70 @@ class DashboardActivity : AppCompatActivity() {
             gestureDetector.onTouchEvent(event)
         }
 
-        // Information du développeur sur txtFooterDashboard
+        // Information du développeur sur txtFooterDashboard (TP03)
         txtFooterDashboard.setOnClickListener {
             afficherInfosDeveloppeur()
+        }
+
+        // --- TP04 : Programmation du bouton CAB ---
+        btnCab.setOnClickListener {
+            if (actionMode == null) {
+                actionMode = startSupportActionMode(object : ActionMode.Callback {
+                    override fun onCreateActionMode(mode: ActionMode, menu: Menu): Boolean {
+                        mode.menuInflater.inflate(R.menu.menu_cab_dashboard, menu)
+                        mode.title = "Mode CAB"
+                        return true
+                    }
+
+                    override fun onPrepareActionMode(mode: ActionMode, menu: Menu): Boolean {
+                        return false
+                    }
+
+                    override fun onActionItemClicked(mode: ActionMode, item: MenuItem): Boolean {
+                        return when (item.itemId) {
+                            R.id.action_afficher -> {
+                                AlertDialog.Builder(this@DashboardActivity)
+                                    .setTitle("Action CAB")
+                                    .setMessage("Option Afficher sélectionnée")
+                                    .setPositiveButton("OK", null)
+                                    .setNegativeButton("Annuler", null)
+                                    .show()
+                                true
+                            }
+                            R.id.action_terminer -> {
+                                mode.finish()
+                                true
+                            }
+                            else -> false
+                        }
+                    }
+
+                    override fun onDestroyActionMode(mode: ActionMode) {
+                        actionMode = null
+                    }
+                })
+            }
+        }
+
+        // --- TP04 : Programmation du bouton Pop-up ---
+        btnPopup.setOnClickListener { view ->
+            val popup = PopupMenu(this, view)
+            popup.menuInflater.inflate(R.menu.menu_popup_dashboard, popup.menu)
+            popup.setOnMenuItemClickListener { menuItem ->
+                when (menuItem.itemId) {
+                    R.id.action_ouvrir_groupes -> {
+                        val intent = Intent(this, GroupesActivity::class.java)
+                        startActivity(intent)
+                        true
+                    }
+                    R.id.action_informations -> {
+                        afficherInfosDeveloppeur()
+                        true
+                    }
+                    else -> false
+                }
+            }
+            popup.show()
         }
     }
 
@@ -93,8 +165,8 @@ class DashboardActivity : AppCompatActivity() {
         val message = """
             Application : PrésenceManager
             Version : 1.0
-            Développeur : Hibatallah Essdek
-            GitHub : https://github.com/VOTRE_IDENTIFIANT/PresenceManager
+            Développeur : Hibaessadek
+            GitHub : https://github.com/Hibaessadek/PresenceManager
         """.trimIndent()
 
         val tvMessage = TextView(this).apply {
@@ -109,6 +181,7 @@ class DashboardActivity : AppCompatActivity() {
             .setTitle("Informations du développeur")
             .setView(tvMessage)
             .setPositiveButton("OK", null)
+            .setNegativeButton("Annuler", null)
             .show()
     }
 }

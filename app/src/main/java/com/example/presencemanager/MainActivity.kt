@@ -31,8 +31,8 @@ class MainActivity : AppCompatActivity() {
         val message = """
             Application : PrésenceManager
             Version : 1.0
-            Développeur : Hibatallah Essdek
-            GitHub : https://github.com/VOTRE_IDENTIFIANT/PresenceManager
+            Développeur : Hibaessadek
+            GitHub : https://github.com/Hibaessadek/PresenceManager
         """.trimIndent()
 
         val tvMessage = TextView(this).apply {
@@ -47,6 +47,7 @@ class MainActivity : AppCompatActivity() {
             .setTitle("Informations du développeur")
             .setView(tvMessage)
             .setPositiveButton("OK", null)
+            .setNegativeButton("Annuler", null)
             .show()
     }
 }
