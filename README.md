@@ -1,189 +1,229 @@
-# PresenceManager
+PresenceManager
 
 Application Android native développée en Kotlin et XML destinée à la gestion moderne des présences des stagiaires par les formateurs.
 
----
+1. Présentation générale du projet
 
-## 1. Présentation générale du projet
+PresenceManager est une application mobile conçue pour accompagner les formateurs dans la gestion quotidienne de leurs cours et de leurs séances de présence.
 
-PresenceManager est une solution mobile complète conçue pour accompagner les formateurs dans la gestion quotidienne de leurs cours. L'application permet d'effectuer la prise de présence, de consulter la structure des groupes, de suivre l'historique des séances et d'analyser les statistiques d'assiduité à travers une interface ergonomique, réactive et conforme aux standards Android.
+L'application permet d'accéder aux groupes, d'effectuer la prise de présence, de consulter l'historique des séances et de visualiser les statistiques d'assiduité à travers une interface intuitive et organisée.
 
----
+Ce projet est réalisé progressivement dans le cadre des travaux pratiques TP01, TP02, TP03 et TP04 du module M203.
 
-## 2. Objectifs du projet
+2. Objectifs du projet
+   Concevoir des interfaces utilisateur modernes avec XML.
+   Utiliser Kotlin pour programmer les fonctionnalités de l'application.
+   Gérer la navigation entre les activités avec les Intent explicites.
+   Implémenter les événements utilisateur : clic simple, appui long et double-clic.
+   Utiliser les boîtes de dialogue AlertDialog.
+   Découvrir la Contextual Action Bar (CAB) et le PopupMenu.
+   Organiser le projet et ses ressources pour faciliter sa maintenance.
+3. Technologies utilisées
+   IDE : Android Studio
+   Langage de programmation : Kotlin
+   Interface graphique : XML (Android Views et Material Components)
+   Gestionnaire de dépendances : Gradle
+   Version de contrôle : Git
+   Hébergement du projet : GitHub
+   Plateforme : Android SDK
+4. Structure du projet
+   text
+   PresenceManager/
+   ├── app/
+   │   ├── src/
+   │   │   └── main/
+   │   │       ├── java/com/example/presencemanager/
+   │   │       │   ├── MainActivity.kt
+   │   │       │   ├── DashboardActivity.kt
+   │   │       │   ├── GroupesActivity.kt
+   │   │       │   ├── AppelActivity.kt
+   │   │       │   ├── HistoriqueActivity.kt
+   │   │       │   └── StatistiquesActivity.kt
+   │   │       ├── res/
+   │   │       │   ├── drawable/
+   │   │       │   ├── layout/
+   │   │       │   ├── menu/
+   │   │       │   └── values/
+   │   │       └── AndroidManifest.xml
+   │   └── build.gradle.kts
+   ├── screenshots/
+   │   ├── TP1/
+   │   │   └── accueil.png
+   │   ├── TP2/
+   │   │   └── dashboard.png
+   │   ├── TP3/
+   │   │   ├── dashboard.png
+   │   │   ├── navigation.png
+   │   │   ├── a_propos.png
+   │   │   └── developpeur.png
+   │   └── TP4/
+   │       ├── cab.png
+   │       └── popup.png
+   ├── build.gradle.kts
+   ├── settings.gradle.kts
+   └── README.md
 
-- Concevoir des interfaces utilisateur modernes et fluides à l'aide des composants Material Design et XML Views.
-- Implémenter une architecture naviguant efficacement entre les différentes activités via des `Intent` explicites.
-- Intégrer une gestion avancée des événements tactiles (`OnClickListener`, `OnLongClickListener`, `GestureDetector` pour les double-clics).
-- Mettre en œuvre des menus contextuels interactifs (Contextual Action Bar - CAB, `PopupMenu`).
-- Exploiter les boîtes de dialogue modales (`AlertDialog`) enrichies de liens interactifs (`Linkify`, `LinkMovementMethod`).
-- Offrir une structure de projet propre, maintenable et prête pour le déploiement sur GitHub.
+5. Travaux pratiques réalisés
+   TP01 — Écran d'accueil
 
----
+Présentation :
 
-## 3. Technologies utilisées
+Création de l'écran d'accueil de l'application PrésenceManager.
 
-- **IDE :** Android Studio
-- **Langage de programmation :** Kotlin
-- **Interface graphique :** XML (Android Views, Material Components, Vector Drawables)
-- **Gestionnaire de dépendances :** Gradle (Version Catalog `libs.versions.toml`)
-- **Plateforme cible :** Android SDK (minSdk 24, targetSdk 37)
+Fonctionnalités :
 
----
+Affichage du logo et de l'identité visuelle de l'application.
+Présentation du titre et de la description.
+Bouton « Commencer l'appel » (btnCommencer).
+Pied de page affichant la version de l'application (txtFooter).
 
-## 4. Structure du projet
+Capture d'écran :
 
-```
-PresenceManager/
-├── app/
-│   ├── src/
-│   │   └── main/
-│   │       ├── java/com/example/presencemanager/
-│   │       │   ├── MainActivity.kt
-│   │       │   ├── DashboardActivity.kt
-│   │       │   ├── GroupesActivity.kt
-│   │       │   ├── AppelActivity.kt
-│   │       │   ├── HistoriqueActivity.kt
-│   │       │   └── StatistiquesActivity.kt
-│   │       ├── res/
-│   │       │   ├── drawable/
-│   │       │   │   ├── logo_presence.png
-│   │       │   │   ├── ic_profil.xml
-│   │       │   │   ├── ic_groupes.xml
-│   │       │   │   ├── ic_appel.xml
-│   │       │   │   ├── ic_historique.xml
-│   │       │   │   ├── ic_statistiques.xml
-│   │       │   │   └── bg_badge_red.xml
-│   │       │   ├── layout/
-│   │       │   │   ├── activity_main.xml
-│   │       │   │   ├── activity_dashboard.xml
-│   │       │   │   ├── activity_groupes.xml
-│   │       │   │   ├── activity_appel.xml
-│   │       │   │   ├── activity_historique.xml
-│   │       │   │   └── activity_statistiques.xml
-│   │       │   └── menu/
-│   │       │       ├── menu_cab_dashboard.xml
-│   │       │       └── menu_popup_dashboard.xml
-│   │       └── AndroidManifest.xml
-│   └── build.gradle.kts
-├── screenshots/
-│   ├── TP1/
-│   │   └── accueil.png
-│   ├── TP2/
-│   │   └── dashboard.png
-│   ├── TP3/
-│   └── TP4/
-├── build.gradle.kts
-├── settings.gradle.kts
-└── README.md
-```
+!TP01 - Écran d'accueil
 
----
+TP02 — Tableau de bord
 
-## 5. Travaux Pratiques (TP)
+Présentation :
 
-### TP1 — Écran d'accueil
+Création du tableau de bord permettant d'accéder aux différentes fonctionnalités de l'application.
 
-- **Présentation :** Écran d'entrée principal de l'application (`MainActivity` et `activity_main.xml`).
-- **Fonctionnalités :**
-  - Affichage de l'identité visuelle avec le logo de l'application.
-  - Titre principal et description du rôle de l'application.
-  - Bouton d'action principal *"Commencer l'appel"* (`btnCommencer`) pour accéder au tableau de bord.
-  - Pied de page mentionnant la version (`txtFooter`).
-- **Capture d'écran :**
+Fonctionnalités :
 
-![TP1 - Écran d'accueil](screenshots/TP1/accueil.png)
+Le tableau de bord contient quatre cartes :
 
----
+Groupes (cardGroupes) : accès à la gestion des groupes.
+Faire l'appel (cardAppel) : accès à la prise de présence, avec badge de notification.
+Historique (cardHistorique) : consultation de l'historique des séances.
+Statistiques (cardStatistiques) : consultation des statistiques d'assiduité.
 
-### TP2 — Tableau de bord
+L'interface comporte également un en-tête avec l'icône de profil et un pied de page affichant la version.
 
-- **Présentation :** Espace de travail central du formateur (`DashboardActivity` et `activity_dashboard.xml`).
-- **Fonctionnalités :**
-  - En-tête bleu marine épuré comportant le titre *"Présence Manager"*, le sous-titre *"Tableau de bord"* et l'icône de profil (`imgProfil`).
-  - Section d'accueil personnalisée pour l'utilisateur.
-  - Grille 2x2 composée de quatre cartes interactives Material Design :
-    - **Groupes** (`cardGroupes`) : Fond violet clair.
-    - **Faire l'appel** (`cardAppel`) : Fond bleu clair avec badge rouge de notification (**1**).
-    - **Historique** (`cardHistorique`) : Fond vert clair.
-    - **Statistiques** (`cardStatistiques`) : Fond jaune clair.
-  - Pied de page comportant l'identifiant obligatoire `txtFooterDashboard`.
-- **Capture d'écran :**
+Capture d'écran :
 
-![TP2 - Tableau de bord](screenshots/TP2/dashboard.png)
+!TP02 - Tableau de bord
 
----
+TP03 — Navigation et gestion des événements
 
-### TP3 — Navigation et Gestion des événements
+Présentation :
 
-- **Présentation :** Implémentation des interactions tactiles avancées et de la navigation inter-activités.
-- **Fonctionnalités :**
-  - Navigation par `Intent` explicite depuis `MainActivity` et depuis chaque carte du tableau de bord vers les activités cibles (`GroupesActivity`, `AppelActivity`, `HistoriqueActivity`, `StatistiquesActivity`).
-  - Gestion des appuis longs (`OnLongClickListener`) sur les cartes *Groupes* et *Faire l'appel* pour afficher des messages d'information courts (`Toast`) sans déclencher la navigation.
-  - Détection du double-clic (`GestureDetector` et `SimpleOnGestureListener`) sur `imgProfil` pour afficher une boîte de dialogue *À propos*.
-  - Consultation des informations du développeur via un clic simple sur les pieds de page (`txtFooter` et `txtFooterDashboard`), affichant une boîte `AlertDialog` avec lien GitHub interactif (`Linkify.WEB_URLS`, `LinkMovementMethod`).
-- **Captures d'écran :** *(Captures complémentaires à placer dans `screenshots/TP3/`)*
+Ce TP consiste à programmer les interactions utilisateur en Kotlin tout en conservant les interfaces réalisées dans les TP01 et TP02.
 
----
+Fonctionnalités réalisées :
 
-### TP4 — Menus contextuels et Pop-up (CAB & PopupMenu)
+Clic simple — OnClickListener
+Le bouton btnCommencer permet d'accéder au tableau de bord.
+Chaque carte ouvre son activité correspondante avec un Intent explicite et startActivity().
+Appui long — OnLongClickListener
+Un appui long sur cardGroupes affiche un message Toast.
+Un appui long sur cardAppel affiche également un message Toast.
+L'appui long ne déclenche pas la navigation.
+Double-clic — GestureDetector
+Le double-clic sur imgProfil déclenche une boîte de dialogue « À propos de PrésenceManager ».
+La boîte affiche le nom de l'application et sa version.
+Informations du développeur
+Le clic sur txtFooter dans MainActivity affiche les informations du développeur.
+Le clic sur txtFooterDashboard dans DashboardActivity affiche les mêmes informations.
+Le dialogue contient le nom du développeur et un lien GitHub cliquable grâce à Linkify et LinkMovementMethod.
 
-- **Présentation :** Intégration des composants de menus dynamiques et contextuels sur le tableau de bord.
-- **Fonctionnalités :**
-  - Bouton **CAB** (bleu `#2563EB`, `btnCab`) : Déclenche la barre d'action contextuelle (`startSupportActionMode`) chargeant `menu_cab_dashboard.xml`. Propose l'action *"Afficher"* (`AlertDialog` d'information) et l'action *"Terminer"* (`mode.finish()`).
-  - Bouton **Pop-up** (vert `#0F766E`, `btnPopup`) : Déclenche un menu flottant `PopupMenu` chargeant `menu_popup_dashboard.xml`. Propose les actions *"Ouvrir Groupes"* (navigation explicite vers `GroupesActivity`) et *"Informations"* (affichage de la boîte du développeur).
-- **Captures d'écran :** *(Captures complémentaires à placer dans `screenshots/TP4/`)*
+Captures d'écran :
 
----
+!TP03 - Tableau de bord
 
-## 6. Galerie des captures d'écran
+!TP03 - Navigation
 
-### TP1 — Écran d'accueil
-*(Capture affichée dans la section TP1 ci-dessus)*
+!TP03 - À propos
 
-### TP2 — Tableau de bord
-*(Capture affichée dans la section TP2 ci-dessus)*
+!TP03 - Informations du développeur
 
-### TP3 — Navigation & Événements
-*(Emplacement réservé : `screenshots/TP3/navigation.png`, `screenshots/TP3/a_propos.png`, `screenshots/TP3/developpeur.png`)*
+TP04 — Menus contextuels : CAB et PopupMenu
 
-### TP4 — Menus CAB & Pop-up
-*(Emplacement réservé : `screenshots/TP4/cab.png`, `screenshots/TP4/popup.png`)*
+Présentation :
 
----
+Ce TP consiste à ajouter deux boutons indépendants au tableau de bord afin de découvrir la Contextual Action Bar et le menu flottant PopupMenu.
 
-## 7. Installation et exécution
+Les quatre cartes du tableau de bord conservent leur apparence et leurs événements du TP03.
 
-### Prérequis
-- Android Studio Ladybug ou version ultérieure.
-- JDK 11 ou supérieur.
-- Android SDK avec API 37 (compatible à partir de l'API 24 / Android 7.0).
-- Émulateur Android ou appareil physique sous Android 7.0+.
+1. Contextual Action Bar (CAB)
 
-### Étapes d'installation
-1. Cloner le dépôt Git :
-   ```bash
+Le bouton btnCab déclenche une barre d'actions contextuelle avec startSupportActionMode().
+
+Le menu menu_cab_dashboard.xml contient deux actions :
+
+Afficher (action_afficher) : affiche une boîte de dialogue AlertDialog avec un message de confirmation et un bouton OK.
+Terminer (action_terminer) : ferme la barre contextuelle avec mode.finish().
+
+2. PopupMenu
+
+Le bouton btnPopup affiche un menu flottant à l'aide de la classe PopupMenu.
+
+Le menu menu_popup_dashboard.xml contient deux actions :
+
+Ouvrir Groupes (action_ouvrir_groupes) : ouvre GroupesActivity avec un Intent explicite.
+Informations (action_informations) : affiche une boîte de dialogue avec un bouton OK.
+
+Captures d'écran :
+
+!TP04 - Contextual Action Bar
+
+!TP04 - PopupMenu
+
+6. Galerie des captures d'écran
+
+Les captures d'écran des TP01 et TP02 sont conservées dans leurs dossiers respectifs.
+
+Les nouvelles captures des TP03 et TP04 sont organisées séparément afin d'éviter les doublons.
+
+Travail pratique	Captures attendues
+TP01	Écran d'accueil
+TP02	Tableau de bord
+TP03	Dashboard, navigation, À propos, développeur
+TP04	CAB, PopupMenu
+7. Installation et exécution
+   Prérequis
+   Android Studio.
+   JDK compatible avec la version Gradle du projet.
+   Android SDK correspondant à la configuration du projet.
+   Émulateur Android ou appareil physique compatible.
+   Étapes d'installation
+   Cloner le dépôt GitHub :
+   bash
    git clone https://github.com/Hibaessadek/PresenceManager.git
-   ```
-2. Ouvrir le projet dans Android Studio :
-   - Sélectionner **File > Open...**
-   - Choisir le dossier racine `PresenceManager`.
-3. Synchroniser les dépendances Gradle :
-   - Cliquer sur **Sync Project with Gradle Files**.
-4. Exécuter l'application :
-   - Sélectionner l'émulateur ou l'appareil cible.
-   - Cliquer sur le bouton **Run 'app'** (`Shift + F10`).
 
----
+Ouvrir le dossier PresenceManager dans Android Studio.
+Synchroniser le projet avec Gradle.
+Démarrer un émulateur Android ou connecter un appareil physique.
+Cliquer sur Run pour exécuter l'application.
+8. Informations du développeur
+   Nom et prénom : Hiba Essadek
+   Username GitHub : Hibaessadek
+   Profil GitHub : Hibaessadek
+   Dépôt du projet : PresenceManager
+   Collaborateur GitHub
 
-## 8. Informations du développeur
+Adresse à ajouter comme collaborateur du dépôt :
 
-- **Développeur :** Hibaessadek
-- **Projet :** PresenceManager
-- **Dépôt GitHub :** https://github.com/Hibaessadek/PresenceManager
+nev.dev.cmc@gmail.com
 
----
+L'accès au dépôt doit être vérifié dans les paramètres GitHub, section Collaborators.
 
-## 9. Conclusion
+9. Vérification et tests
+   Tests du TP03
+   Vérifier le passage de l'écran d'accueil au tableau de bord.
+   Tester les quatre cartes et leurs activités respectives.
+   Tester les appuis longs sur Groupes et Faire l'appel.
+   Tester le double-clic sur l'icône du profil.
+   Tester les informations du développeur depuis les deux pieds de page.
+   Tests du TP04
+   Cliquer sur CAB et vérifier l'affichage de la barre contextuelle.
+   Tester l'action Afficher et fermer le dialogue avec OK.
+   Tester l'action Terminer.
+   Cliquer sur Pop-up et vérifier l'affichage du menu flottant.
+   Tester Informations et Ouvrir Groupes.
+   Vérifier que les quatre cartes conservent leurs fonctionnalités et que les deux menus sont indépendants.
+10. Conclusion
 
-Le projet PresenceManager démontre la mise en œuvre d'une application Android native structurée, combinant une interface utilisateur soignée en XML Views avec une logique événementielle Kotlin robuste. L'organisation modulaire du code et la gestion rigoureuse des ressources garantissent une évolutivité aisée pour l'intégration de nouvelles fonctionnalités.
+Les TP01, TP02, TP03 et TP04 ont permis de développer progressivement une application Android native avec Kotlin et XML.
+
+Le projet met en pratique la création d'interfaces, la navigation entre activités, la gestion des événements utilisateur, les boîtes de dialogue et les menus contextuels.
+
+L'ensemble constitue une première base fonctionnelle pour une application de gestion des présences, qui pourra être enrichie dans les prochains travaux pratiques.
