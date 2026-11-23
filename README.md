@@ -72,16 +72,11 @@ PresenceManager/
 │   ├── TP2/
 │   │   └── dashboard.png
 │   ├── TP3/
-│   │   ├── dashboard.png
-│   │   ├── navigation.png (à ajouter)
-│   │   ├── a_propos.png (à ajouter)
-│   │   └── developpeur.png (à ajouter)
+│   │   └── dashboard.png
 │   ├── TP4/
-│   │   ├── cab.png (à ajouter)
-│   │   └── popup.png (à ajouter)
+│   │   └── tp04_dashboard.png
 │   └── TP5/
-│       ├── array_adapter.png (à ajouter)
-│       └── base_adapter.png (à ajouter)
+│       └── tp05_groupes.png
 ├── build.gradle.kts
 ├── settings.gradle.kts
 └── README.md
@@ -147,59 +142,55 @@ Ce TP consiste à programmer les interactions utilisateur en Kotlin tout en cons
   - Le clic sur `txtFooterDashboard` dans `DashboardActivity` affiche les mêmes informations.
   - Le dialogue contient le nom du développeur et un lien GitHub cliquable grâce à `Linkify` et `LinkMovementMethod`.
 
-#### Captures d'écran
-![TP03 - Tableau de bord](screenshots/TP3/dashboard.png)  
-*(Capture à ajouter : `screenshots/TP3/navigation.png`)*  
-*(Capture à ajouter : `screenshots/TP3/a_propos.png`)*  
-*(Capture à ajouter : `screenshots/TP3/developpeur.png`)*  
+#### Capture d'écran
+![TP03 - Tableau de bord](screenshots/TP3/dashboard.png)
 
 ---
 
-### TP04 — Menus contextuels : CAB et PopupMenu
+### TP04 – Tableau de bord
 
 #### Présentation
-Ce TP consiste à ajouter deux boutons indépendants au tableau de bord afin de découvrir la Contextual Action Bar et le menu flottant `PopupMenu`. Les quatre cartes du tableau de bord conservent leur apparence et leurs événements du TP03.
+Ce TP consiste à ajouter deux boutons indépendants au tableau de bord afin de découvrir la Contextual Action Bar (`CAB`) et le menu flottant `PopupMenu`. Les quatre cartes du tableau de bord conservent leur apparence et leurs événements du TP03.
 
-#### 1. Contextual Action Bar (CAB)
-Le bouton `btnCab` déclenche une barre d'actions contextuelle avec `startSupportActionMode()`.
+#### Fonctionnalités
+1. **Contextual Action Bar (CAB) :**
+   - Le bouton `btnCab` déclenche une barre d'actions contextuelle avec `startSupportActionMode()`.
+   - Le menu `menu_cab_dashboard.xml` contient deux actions : *"Afficher"* (`AlertDialog`) et *"Terminer"* (`mode.finish()`).
+2. **PopupMenu :**
+   - Le bouton `btnPopup` affiche un menu flottant à l'aide de `PopupMenu`.
+   - Le menu `menu_popup_dashboard.xml` contient deux actions : *"Ouvrir Groupes"* (navigation `GroupesActivity`) et *"Informations"* (dialogue développeur).
 
-Le menu `menu_cab_dashboard.xml` contient deux actions :
-- **Afficher** (`action_afficher`) : affiche une boîte de dialogue `AlertDialog` avec un message de confirmation et un bouton OK.
-- **Terminer** (`action_terminer`) : ferme la barre contextuelle avec `mode.finish()`.
+#### Capture d'écran
+Afficher la capture du tableau de bord principal de PrésenceManager.
 
-#### 2. PopupMenu
-Le bouton `btnPopup` affiche un menu flottant à l'aide de la classe `PopupMenu`.
-
-Le menu `menu_popup_dashboard.xml` contient deux actions :
-- **Ouvrir Groupes** (`action_ouvrir_groupes`) : ouvre `GroupesActivity` avec un `Intent` explicite.
-- **Informations** (`action_informations`) : affiche une boîte de dialogue avec un bouton OK.
-
-#### Captures d'écran
-*(Capture à ajouter : `screenshots/TP4/cab.png`)*  
-*(Capture à ajouter : `screenshots/TP4/popup.png`)*  
+![TP04 - Tableau de bord](screenshots/TP4/tp04_dashboard.png)
 
 ---
 
-### TP05 — Utiliser le ListView et comparer les adaptateurs
+### TP05 – Liste des groupes
 
 #### Présentation
 Ce TP intègre l'utilisation d'un composant `ListView` dans `GroupesActivity` pour comparer l'utilisation de `ArrayAdapter` (liste simple) et de `BaseAdapter` personnalisé avec le patron de conception `ViewHolder`.
 
-#### 1. Mode ArrayAdapter
-- Liste simple de noms de groupes (`DEVAM201` à `DEVAM210`).
-- Utilisation du layout standard `android.R.layout.simple_list_item_1`.
-- Clic sur un groupe : affichage d'un `Toast` contenant le nom du groupe.
+#### Fonctionnalités
+1. **Mode ArrayAdapter :**
+   - Liste simple de noms de groupes (`DEVAM201` à `DEVAM210`).
+   - Layout standard `android.R.layout.simple_list_item_1`.
+   - Clic sur un groupe : affichage d'un `Toast` contenant le nom du groupe.
+2. **Mode BaseAdapter :**
+   - Classe modèle `Groupe.kt` (`nom: String`, `effectif: Int`).
+   - Adapter personnalisé `GroupeAdapter.kt` héritant de `BaseAdapter`.
+   - Implémentation du recyclage avec `convertView` et le patron `ViewHolder`.
+   - Layout personnalisé `item_groupe.xml` avec icône, nom du groupe et effectif.
+   - Clic sur un groupe : affichage d'une `AlertDialog` d'information avec le nom et l'effectif du groupe.
+3. **Contrôle de l'interface :**
+   - Deux boutons en haut de l'écran (`ArrayAdapter` et `BaseAdapter`) permettant de basculer dynamiquement le mode du `ListView` (`lvGroupes`).
+   - Le mode `BaseAdapter` est chargé par défaut au lancement de `GroupesActivity`.
 
-#### 2. Mode BaseAdapter
-- Classe modèle `Groupe.kt` (`nom: String`, `effectif: Int`).
-- Adapter personnalisé `GroupeAdapter.kt` héritant de `BaseAdapter`.
-- Implémentation du recyclage avec `convertView` et le patron `ViewHolder`.
-- Layout d'élément personnalisé `item_groupe.xml` avec icône, nom du groupe et effectif.
-- Clic sur un groupe : affichage d'une `AlertDialog` d'information avec le nom et l'effectif du groupe.
+#### Capture d'écran
+Afficher la capture de la liste des groupes avec ArrayAdapter et BaseAdapter.
 
-#### 3. Contrôle de l'interface
-- Deux boutons en haut de l'écran (`ArrayAdapter` et `BaseAdapter`) permettant de basculer dynamiquement le mode de chargement et le comportement du clic du `ListView` (`lvGroupes`).
-- Le mode `BaseAdapter` est chargé par défaut au lancement de `GroupesActivity`.
+![TP05 - Liste des groupes](screenshots/TP5/tp05_groupes.png)
 
 ---
 
@@ -210,13 +201,8 @@ Ce TP intègre l'utilisation d'un composant `ListView` dans `GroupesActivity` po
 | **TP01** | Écran d'accueil | `screenshots/TP1/accueil.png` | Disponible |
 | **TP02** | Tableau de bord | `screenshots/TP2/dashboard.png` | Disponible |
 | **TP03** | Tableau de bord TP03 | `screenshots/TP3/dashboard.png` | Disponible |
-| **TP03** | Navigation vers une activité | `screenshots/TP3/navigation.png` | À ajouter |
-| **TP03** | Boîte À propos | `screenshots/TP3/a_propos.png` | À ajouter |
-| **TP03** | Informations du développeur | `screenshots/TP3/developpeur.png` | À ajouter |
-| **TP04** | Contextual Action Bar (CAB) | `screenshots/TP4/cab.png` | À ajouter |
-| **TP04** | Menu PopupMenu | `screenshots/TP4/popup.png` | À ajouter |
-| **TP05** | Mode ArrayAdapter | `screenshots/TP5/array_adapter.png` | À ajouter |
-| **TP05** | Mode BaseAdapter | `screenshots/TP5/base_adapter.png` | À ajouter |
+| **TP04** | Tableau de bord principal | `screenshots/TP4/tp04_dashboard.png` | Disponible |
+| **TP05** | Liste des groupes | `screenshots/TP5/tp05_groupes.png` | Disponible |
 
 ---
 
