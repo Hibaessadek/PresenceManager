@@ -10,7 +10,7 @@ PresenceManager est une application mobile conçue pour accompagner les formateu
 
 L'application permet d'accéder aux groupes, d'effectuer la prise de présence, de consulter l'historique des séances et de visualiser les statistiques d'assiduité à travers une interface intuitive et organisée.
 
-Ce projet est réalisé progressivement dans le cadre des travaux pratiques **TP01**, **TP02**, **TP03** et **TP04** du module M203.
+Ce projet est réalisé progressivement dans le cadre des travaux pratiques **TP01**, **TP02**, **TP03**, **TP04** et **TP05** du module M203.
 
 ---
 
@@ -22,6 +22,7 @@ Ce projet est réalisé progressivement dans le cadre des travaux pratiques **TP
 - Implémenter les événements utilisateur : clic simple (`OnClickListener`), appui long (`OnLongClickListener`) et double-clic (`GestureDetector`).
 - Utiliser les boîtes de dialogue `AlertDialog`.
 - Découvrir la Contextual Action Bar (`CAB`) et le `PopupMenu`.
+- Utiliser le composant `ListView` et comparer les adaptateurs (`ArrayAdapter` et `BaseAdapter` avec le patron `ViewHolder`).
 - Organiser le projet et ses ressources pour faciliter sa maintenance.
 
 ---
@@ -49,12 +50,18 @@ PresenceManager/
 │   │       │   ├── MainActivity.kt
 │   │       │   ├── DashboardActivity.kt
 │   │       │   ├── GroupesActivity.kt
+│   │       │   ├── Groupe.kt
+│   │       │   ├── GroupeAdapter.kt
 │   │       │   ├── AppelActivity.kt
 │   │       │   ├── HistoriqueActivity.kt
 │   │       │   └── StatistiquesActivity.kt
 │   │       ├── res/
 │   │       │   ├── drawable/
 │   │       │   ├── layout/
+│   │       │   │   ├── activity_main.xml
+│   │       │   │   ├── activity_dashboard.xml
+│   │       │   │   ├── activity_groupes.xml
+│   │       │   │   └── item_groupe.xml
 │   │       │   ├── menu/
 │   │       │   └── values/
 │   │       └── AndroidManifest.xml
@@ -69,9 +76,12 @@ PresenceManager/
 │   │   ├── navigation.png (à ajouter)
 │   │   ├── a_propos.png (à ajouter)
 │   │   └── developpeur.png (à ajouter)
-│   └── TP4/
-│       ├── cab.png (à ajouter)
-│       └── popup.png (à ajouter)
+│   ├── TP4/
+│   │   ├── cab.png (à ajouter)
+│   │   └── popup.png (à ajouter)
+│   └── TP5/
+│       ├── array_adapter.png (à ajouter)
+│       └── base_adapter.png (à ajouter)
 ├── build.gradle.kts
 ├── settings.gradle.kts
 └── README.md
@@ -170,9 +180,30 @@ Le menu `menu_popup_dashboard.xml` contient deux actions :
 
 ---
 
-## 6. Galerie des captures d'écran
+### TP05 — Utiliser le ListView et comparer les adaptateurs
 
-Les captures d'écran des TP01, TP02, TP03 et TP04 sont organisées séparément afin d'éviter les doublons.
+#### Présentation
+Ce TP intègre l'utilisation d'un composant `ListView` dans `GroupesActivity` pour comparer l'utilisation de `ArrayAdapter` (liste simple) et de `BaseAdapter` personnalisé avec le patron de conception `ViewHolder`.
+
+#### 1. Mode ArrayAdapter
+- Liste simple de noms de groupes (`DEVAM201` à `DEVAM210`).
+- Utilisation du layout standard `android.R.layout.simple_list_item_1`.
+- Clic sur un groupe : affichage d'un `Toast` contenant le nom du groupe.
+
+#### 2. Mode BaseAdapter
+- Classe modèle `Groupe.kt` (`nom: String`, `effectif: Int`).
+- Adapter personnalisé `GroupeAdapter.kt` héritant de `BaseAdapter`.
+- Implémentation du recyclage avec `convertView` et le patron `ViewHolder`.
+- Layout d'élément personnalisé `item_groupe.xml` avec icône, nom du groupe et effectif.
+- Clic sur un groupe : affichage d'une `AlertDialog` d'information avec le nom et l'effectif du groupe.
+
+#### 3. Contrôle de l'interface
+- Deux boutons en haut de l'écran (`ArrayAdapter` et `BaseAdapter`) permettant de basculer dynamiquement le mode de chargement et le comportement du clic du `ListView` (`lvGroupes`).
+- Le mode `BaseAdapter` est chargé par défaut au lancement de `GroupesActivity`.
+
+---
+
+## 6. Galerie des captures d'écran
 
 | Travail pratique | Intitulé de la capture | Fichier image | Statut |
 | :--- | :--- | :--- | :--- |
@@ -184,6 +215,8 @@ Les captures d'écran des TP01, TP02, TP03 et TP04 sont organisées séparément
 | **TP03** | Informations du développeur | `screenshots/TP3/developpeur.png` | À ajouter |
 | **TP04** | Contextual Action Bar (CAB) | `screenshots/TP4/cab.png` | À ajouter |
 | **TP04** | Menu PopupMenu | `screenshots/TP4/popup.png` | À ajouter |
+| **TP05** | Mode ArrayAdapter | `screenshots/TP5/array_adapter.png` | À ajouter |
+| **TP05** | Mode BaseAdapter | `screenshots/TP5/base_adapter.png` | À ajouter |
 
 ---
 
@@ -239,12 +272,18 @@ L'accès au dépôt doit être vérifié dans les paramètres GitHub, section *C
 - [x] Tester *Informations* et *Ouvrir Groupes*.
 - [x] Vérifier que les quatre cartes conservent leurs fonctionnalités et que les deux menus sont indépendants.
 
+### Tests du TP05
+- [x] Ouvrir l'activité `GroupesActivity` depuis la carte *Groupes* du tableau de bord.
+- [x] Vérifier l'affichage initial en mode `BaseAdapter` avec l'icône, le nom et l'effectif.
+- [x] Cliquer sur un groupe en mode `BaseAdapter` et vérifier l'ouverture de l'`AlertDialog` avec le nom et l'effectif.
+- [x] Cliquer sur le bouton `ArrayAdapter` et vérifier l'affichage en liste simple (`android.R.layout.simple_list_item_1`).
+- [x] Cliquer sur un groupe en mode `ArrayAdapter` et vérifier l'affichage du `Toast` avec le nom du groupe.
+- [x] Cliquer sur le bouton `BaseAdapter` pour basculer à nouveau.
+
 ---
 
 ## 10. Conclusion
 
-Les TP01, TP02, TP03 et TP04 ont permis de développer progressivement une application Android native avec Kotlin et XML.
+Les TP01, TP02, TP03, TP04 et TP05 ont permis de développer progressivement une application Android native avec Kotlin et XML.
 
-Le projet met en pratique la création d'interfaces, la navigation entre activités, la gestion des événements utilisateur, les boîtes de dialogue et les menus contextuels.
-
-L'ensemble constitue une première base fonctionnelle pour une application de gestion des présences, qui pourra être enrichie dans les prochains travaux pratiques.
+Le projet met en pratique la création d'interfaces, la navigation entre activités, la gestion des événements utilisateur, les boîtes de dialogue, les menus contextuels, ainsi que l'utilisation efficace des adaptateurs de listes (`ArrayAdapter` et `BaseAdapter` avec le patron `ViewHolder`).
