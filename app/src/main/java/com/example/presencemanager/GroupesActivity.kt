@@ -14,23 +14,23 @@ class GroupesActivity : AppCompatActivity() {
     private lateinit var btnArrayAdapter: Button
     private lateinit var btnBaseAdapter: Button
 
-    // Liste simple de noms de groupes pour ArrayAdapter
+    // Liste simple de noms de groupes pour ArrayAdapter (TP05)
     private val nomsGroupes = listOf(
         "DEVAM201", "DEVAM202", "DEVAM203", "DEVAM204", "DEVAM205",
         "DEVAM206", "DEVAM207", "DEVAM208", "DEVAM209", "DEVAM210"
     )
 
-    // Liste d'objets Groupe pour BaseAdapter
+    // Liste d'objets Groupe avec les effectifs spécifiés (TP05)
     private val listeObjetsGroupes = listOf(
-        Groupe("DEVAM201", 25),
-        Groupe("DEVAM202", 30),
-        Groupe("DEVAM203", 22),
-        Groupe("DEVAM204", 28),
-        Groupe("DEVAM205", 26),
-        Groupe("DEVAM206", 24),
-        Groupe("DEVAM207", 29),
-        Groupe("DEVAM208", 27),
-        Groupe("DEVAM209", 31),
+        Groupe("DEVAM201", 24),
+        Groupe("DEVAM202", 22),
+        Groupe("DEVAM203", 26),
+        Groupe("DEVAM204", 23),
+        Groupe("DEVAM205", 25),
+        Groupe("DEVAM206", 21),
+        Groupe("DEVAM207", 20),
+        Groupe("DEVAM208", 22),
+        Groupe("DEVAM209", 25),
         Groupe("DEVAM210", 23)
     )
 
@@ -50,7 +50,7 @@ class GroupesActivity : AppCompatActivity() {
             afficherAvecBaseAdapter()
         }
 
-        // Mode BaseAdapter par défaut au démarrage
+        // Mode BaseAdapter par défaut au démarrage (TP05)
         afficherAvecBaseAdapter()
     }
 

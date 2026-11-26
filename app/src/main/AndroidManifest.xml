@@ -12,14 +12,13 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.PresenceManager">
 
-        <!-- Activité de lancement (TP01) -->
+        <!-- Activité principale (TP01 Écran d'accueil) -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
@@ -29,16 +28,25 @@
             android:name=".DashboardActivity"
             android:exported="false" />
 
-        <!-- Les 4 fonctionnalités (TP03) -->
+        <!-- Liste des stagiaires avec RecyclerView (Cours M203) -->
         <activity
-            android:name=".GroupesActivity"
+            android:name=".StagiairesActivity"
             android:exported="false" />
+
+        <!-- Page de l'appel -->
         <activity
             android:name=".AppelActivity"
             android:exported="false" />
+
+        <!-- Autres fonctionnalités -->
+        <activity
+            android:name=".GroupesActivity"
+            android:exported="false" />
+
         <activity
             android:name=".HistoriqueActivity"
             android:exported="false" />
+
         <activity
             android:name=".StatistiquesActivity"
             android:exported="false" />

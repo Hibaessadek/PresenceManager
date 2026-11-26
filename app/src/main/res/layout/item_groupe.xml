@@ -42,11 +42,11 @@
             android:textStyle="bold" />
 
         <TextView
-            android:id="@+id/txtEffectifGroupe"
+            android:id="@+id/txtEffectif"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
-            android:text="25 stagiaires"
+            android:text="24 stagiaires"
             android:textColor="#64748B"
             android:textSize="14sp" />
     </LinearLayout>

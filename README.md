@@ -8,9 +8,9 @@ Application Android native développée en Kotlin et XML destinée à la gestion
 
 PresenceManager est une application mobile conçue pour accompagner les formateurs dans la gestion quotidienne de leurs cours et de leurs séances de présence.
 
-L'application permet d'accéder aux groupes, d'effectuer la prise de présence, de consulter l'historique des séances et de visualiser les statistiques d'assiduité à travers une interface intuitive et organisée.
+L'application permet d'accéder aux groupes, d'effectuer la prise de présence des stagiaires, de consulter l'historique des séances et de visualiser les statistiques d'assiduité à travers une interface intuitive et organisée.
 
-Ce projet est réalisé progressivement dans le cadre des travaux pratiques **TP01**, **TP02**, **TP03**, **TP04** et **TP05** du module M203.
+Ce projet est réalisé progressivement dans le cadre des travaux pratiques **TP01**, **TP02**, **TP03**, **TP04**, **TP05** et du cours **RecyclerView** du module M203.
 
 ---
 
@@ -23,6 +23,7 @@ Ce projet est réalisé progressivement dans le cadre des travaux pratiques **TP
 - Utiliser les boîtes de dialogue `AlertDialog`.
 - Découvrir la Contextual Action Bar (`CAB`) et le `PopupMenu`.
 - Utiliser le composant `ListView` et comparer les adaptateurs (`ArrayAdapter` et `BaseAdapter` avec le patron `ViewHolder`).
+- Implémenter le composant performant `RecyclerView` avec son `LayoutManager` et son adaptateur personnalisé (`StagiaireAdapter`).
 - Organiser le projet et ses ressources pour faciliter sa maintenance.
 
 ---
@@ -52,6 +53,9 @@ PresenceManager/
 │   │       │   ├── GroupesActivity.kt
 │   │       │   ├── Groupe.kt
 │   │       │   ├── GroupeAdapter.kt
+│   │       │   ├── StagiairesActivity.kt
+│   │       │   ├── Stagiaire.kt
+│   │       │   ├── StagiaireAdapter.kt
 │   │       │   ├── AppelActivity.kt
 │   │       │   ├── HistoriqueActivity.kt
 │   │       │   └── StatistiquesActivity.kt
@@ -61,7 +65,9 @@ PresenceManager/
 │   │       │   │   ├── activity_main.xml
 │   │       │   │   ├── activity_dashboard.xml
 │   │       │   │   ├── activity_groupes.xml
-│   │       │   │   └── item_groupe.xml
+│   │       │   │   ├── activity_stagiaires.xml
+│   │       │   │   ├── item_groupe.xml
+│   │       │   │   └── item_stagiaire.xml
 │   │       │   ├── menu/
 │   │       │   └── values/
 │   │       └── AndroidManifest.xml
@@ -84,7 +90,7 @@ PresenceManager/
 
 ---
 
-## 5. Travaux pratiques réalisés
+## 5. Travaux pratiques et fonctionnalités réalisés
 
 ### TP01 — Écran d'accueil
 
@@ -110,7 +116,7 @@ Création du tableau de bord permettant d'accéder aux différentes fonctionnali
 #### Fonctionnalités
 Le tableau de bord contient quatre cartes :
 - **Groupes** (`cardGroupes`) : accès à la gestion des groupes.
-- **Faire l'appel** (`cardAppel`) : accès à la prise de présence, avec badge de notification.
+- **Faire l'appel** (`cardAppel`) : accès à la prise de présence et liste des stagiaires.
 - **Historique** (`cardHistorique`) : consultation de l'historique des séances.
 - **Statistiques** (`cardStatistiques`) : consultation des statistiques d'assiduité.
 
@@ -147,10 +153,10 @@ Ce TP consiste à programmer les interactions utilisateur en Kotlin tout en cons
 
 ---
 
-### TP04 – Tableau de bord
+### TP04 – Menus contextuels : CAB et PopupMenu
 
 #### Présentation
-Ce TP consiste à ajouter deux boutons indépendants au tableau de bord afin de découvrir la Contextual Action Bar (`CAB`) et le menu flottant `PopupMenu`. Les quatre cartes du tableau de bord conservent leur apparence et leurs événements du TP03.
+Ce TP consiste à ajouter deux boutons indépendants au tableau de bord afin de découvrir la Contextual Action Bar et le menu flottant `PopupMenu`.
 
 #### Fonctionnalités
 1. **Contextual Action Bar (CAB) :**
@@ -161,13 +167,11 @@ Ce TP consiste à ajouter deux boutons indépendants au tableau de bord afin de 
    - Le menu `menu_popup_dashboard.xml` contient deux actions : *"Ouvrir Groupes"* (navigation `GroupesActivity`) et *"Informations"* (dialogue développeur).
 
 #### Capture d'écran
-Afficher la capture du tableau de bord principal de PrésenceManager.
-
 ![TP04 - Tableau de bord](screenshots/TP4/tp04_dashboard.png)
 
 ---
 
-### TP05 – Liste des groupes
+### TP05 – Liste des groupes (ListView & Adaptateurs)
 
 #### Présentation
 Ce TP intègre l'utilisation d'un composant `ListView` dans `GroupesActivity` pour comparer l'utilisation de `ArrayAdapter` (liste simple) et de `BaseAdapter` personnalisé avec le patron de conception `ViewHolder`.
@@ -183,20 +187,35 @@ Ce TP intègre l'utilisation d'un composant `ListView` dans `GroupesActivity` po
    - Implémentation du recyclage avec `convertView` et le patron `ViewHolder`.
    - Layout personnalisé `item_groupe.xml` avec icône, nom du groupe et effectif.
    - Clic sur un groupe : affichage d'une `AlertDialog` d'information avec le nom et l'effectif du groupe.
-3. **Contrôle de l'interface :**
-   - Deux boutons en haut de l'écran (`ArrayAdapter` et `BaseAdapter`) permettant de basculer dynamiquement le mode du `ListView` (`lvGroupes`).
-   - Le mode `BaseAdapter` est chargé par défaut au lancement de `GroupesActivity`.
 
 #### Capture d'écran
-Afficher la capture de la liste des groupes avec ArrayAdapter et BaseAdapter.
-
 ![TP05 - Liste des groupes](screenshots/TP5/tp05_groupes.png)
+
+---
+
+### Cours M203 — Liste des stagiaires avec RecyclerView
+
+#### Présentation
+Mise en œuvre du composant haute performance `RecyclerView` pour afficher dynamiquement la liste des stagiaires dans `StagiairesActivity` selon les étapes du cours (pages 36 à 51).
+
+#### Fonctionnalités
+1. **Dépendance Gradle :** Ajout de `implementation("androidx.recyclerview:recyclerview:1.3.2")` dans `app/build.gradle.kts`.
+2. **Modèle de données `Stagiaire.kt` :** `data class Stagiaire(val matricule: String, val nom: String, var present: Boolean)`.
+3. **Layout d'élément `item_stagiaire.xml` :** Disposition horizontale avec `txtNom` et `txtMatricule` empilés verticalement à gauche et `txtEtat` ("Présent" en vert ou "Absent" en rouge) à droite.
+4. **Adaptateur `StagiaireAdapter.kt` :**
+   - Hérite de `RecyclerView.Adapter<StagiaireAdapter.Holder>()`.
+   - Implémente `onCreateViewHolder`, `onBindViewHolder`, `getItemCount`.
+   - Clic sur une ligne (`itemView`) affichant le nom du stagiaire dans un `Toast` avec vérification de `holder.bindingAdapterPosition != RecyclerView.NO_POSITION`.
+   - Méthodes d'action : `ajouter()`, `supprimer()`, `modifierPresence()`, `tousPresents()` avec notifications ciblées (`notifyItemInserted`, `notifyItemRemoved`, `notifyItemChanged`).
+5. **Activité `StagiairesActivity.kt` :**
+   - Configure `RecyclerView` avec `LinearLayoutManager(this)`.
+   - Accessible depuis la carte *"Faire l'appel"* (`cardAppel`) du tableau de bord.
 
 ---
 
 ## 6. Galerie des captures d'écran
 
-| Travail pratique | Intitulé de la capture | Fichier image | Statut |
+| Travail pratique / Cours | Intitulé de la capture | Fichier image | Statut |
 | :--- | :--- | :--- | :--- |
 | **TP01** | Écran d'accueil | `screenshots/TP1/accueil.png` | Disponible |
 | **TP02** | Tableau de bord | `screenshots/TP2/dashboard.png` | Disponible |
@@ -237,39 +256,8 @@ Afficher la capture de la liste des groupes avec ArrayAdapter et BaseAdapter.
 Adresse à ajouter comme collaborateur du dépôt :
 `nev.dev.cmc@gmail.com`
 
-L'accès au dépôt doit être vérifié dans les paramètres GitHub, section *Collaborators*.
-
 ---
 
-## 9. Vérification et tests
+## 9. Conclusion
 
-### Tests du TP03
-- [x] Vérifier le passage de l'écran d'accueil au tableau de bord.
-- [x] Tester les quatre cartes et leurs activités respectives.
-- [x] Tester les appuis longs sur *Groupes* et *Faire l'appel*.
-- [x] Tester le double-clic sur l'icône du profil.
-- [x] Tester les informations du développeur depuis les deux pieds de page.
-
-### Tests du TP04
-- [x] Cliquer sur CAB et vérifier l'affichage de la barre contextuelle.
-- [x] Tester l'action *Afficher* et fermer le dialogue avec OK.
-- [x] Tester l'action *Terminer*.
-- [x] Cliquer sur Pop-up et vérifier l'affichage du menu flottant.
-- [x] Tester *Informations* et *Ouvrir Groupes*.
-- [x] Vérifier que les quatre cartes conservent leurs fonctionnalités et que les deux menus sont indépendants.
-
-### Tests du TP05
-- [x] Ouvrir l'activité `GroupesActivity` depuis la carte *Groupes* du tableau de bord.
-- [x] Vérifier l'affichage initial en mode `BaseAdapter` avec l'icône, le nom et l'effectif.
-- [x] Cliquer sur un groupe en mode `BaseAdapter` et vérifier l'ouverture de l'`AlertDialog` avec le nom et l'effectif.
-- [x] Cliquer sur le bouton `ArrayAdapter` et vérifier l'affichage en liste simple (`android.R.layout.simple_list_item_1`).
-- [x] Cliquer sur un groupe en mode `ArrayAdapter` et vérifier l'affichage du `Toast` avec le nom du groupe.
-- [x] Cliquer sur le bouton `BaseAdapter` pour basculer à nouveau.
-
----
-
-## 10. Conclusion
-
-Les TP01, TP02, TP03, TP04 et TP05 ont permis de développer progressivement une application Android native avec Kotlin et XML.
-
-Le projet met en pratique la création d'interfaces, la navigation entre activités, la gestion des événements utilisateur, les boîtes de dialogue, les menus contextuels, ainsi que l'utilisation efficace des adaptateurs de listes (`ArrayAdapter` et `BaseAdapter` avec le patron `ViewHolder`).
+Les TP01 à TP05 et le cours **RecyclerView** ont permis de développer progressivement une application Android native complète avec Kotlin et XML Views.

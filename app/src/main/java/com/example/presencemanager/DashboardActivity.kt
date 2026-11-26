@@ -118,7 +118,7 @@ class DashboardActivity : AppCompatActivity() {
                             R.id.action_afficher -> {
                                 AlertDialog.Builder(this@DashboardActivity)
                                     .setTitle("Action CAB")
-                                    .setMessage("Option Afficher sélectionnée")
+                                    .setMessage("Action Afficher exécutée.")
                                     .setPositiveButton("OK", null)
                                     .setNegativeButton("Annuler", null)
                                     .show()
@@ -151,7 +151,12 @@ class DashboardActivity : AppCompatActivity() {
                         true
                     }
                     R.id.action_informations -> {
-                        afficherInfosDeveloppeur()
+                        AlertDialog.Builder(this)
+                            .setTitle("PrésenceManager")
+                            .setMessage("Menu contextuel flottant du tableau de bord.")
+                            .setPositiveButton("OK", null)
+                            .setNegativeButton("Annuler", null)
+                            .show()
                         true
                     }
                     else -> false

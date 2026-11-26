@@ -40,7 +40,7 @@ class GroupeAdapter(
             holder = ViewHolder(
                 imgIcone = view.findViewById(R.id.imgIconeGroupe),
                 txtNom = view.findViewById(R.id.txtNomGroupe),
-                txtEffectif = view.findViewById(R.id.txtEffectifGroupe)
+                txtEffectif = view.findViewById(R.id.txtEffectif)
             )
             view.tag = holder
         } else {

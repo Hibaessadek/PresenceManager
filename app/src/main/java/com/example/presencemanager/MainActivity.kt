@@ -16,12 +16,14 @@ class MainActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
 
         val btnCommencer = findViewById<Button>(R.id.btnCommencer)
+
         btnCommencer.setOnClickListener {
             val intention = Intent(this, DashboardActivity::class.java)
             startActivity(intention)
         }
 
         val txtFooter = findViewById<TextView>(R.id.txtFooter)
+
         txtFooter.setOnClickListener {
             afficherInfosDeveloppeur()
         }
