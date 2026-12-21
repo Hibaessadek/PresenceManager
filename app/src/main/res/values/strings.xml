@@ -1,3 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">PresenceManager</string>
+    <string name="app_name">PrésenceManager</string>
+    <string name="dashboard_title">Tableau de bord</string>
+    <string name="validate_attendance">Valider l\'appel</string>
+    <string name="title_dashboard">Présence Manager</string>
+    <string name="subtitle_dashboard">Tableau de bord</string>
+    <string name="welcome_formateur">Bienvenue, Formateur</string>
+    <string name="choose_feature">Choisissez une fonctionnalité</string>
+    <string name="title_groupes">Groupes</string>
+    <string name="title_statistiques">Statistiques</string>
+    <string name="txt_nombre_groupes">4</string>
+    <string name="btn_valider_appel">Valider l\'appel</string>
+    <string name="btn_plus_10">+10 %</string>
+    <string name="btn_moins_10">-10 %</string>
+    <string name="title_tp07">TP07 — Material Design</string>
+    <string name="title_tp08">TP08 — Canvas et Vue Personnalisée</string>
 </resources>

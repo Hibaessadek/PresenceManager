@@ -28,6 +28,11 @@
             android:name=".DashboardActivity"
             android:exported="false" />
 
+        <!-- TP07 Material Design -->
+        <activity
+            android:name=".Tp07Activity"
+            android:exported="false" />
+
         <!-- Liste des stagiaires avec RecyclerView (Cours M203) -->
         <activity
             android:name=".StagiairesActivity"

@@ -38,7 +38,7 @@ class DashboardActivity : AppCompatActivity() {
         val btnCab = findViewById<Button>(R.id.btnCab)
         val btnPopup = findViewById<Button>(R.id.btnPopup)
 
-        // Clics simples sur les quatre cartes (TP03)
+        // Clics simples sur les cartes
         cardGroupes.setOnClickListener {
             val intent = Intent(this, GroupesActivity::class.java)
             startActivity(intent)
@@ -50,7 +50,7 @@ class DashboardActivity : AppCompatActivity() {
         }
 
         cardHistorique.setOnClickListener {
-            val intent = Intent(this, HistoriqueActivity::class.java)
+            val intent = Intent(this, Tp07Activity::class.java)
             startActivity(intent)
         }
 
@@ -118,7 +118,7 @@ class DashboardActivity : AppCompatActivity() {
                             R.id.action_afficher -> {
                                 AlertDialog.Builder(this@DashboardActivity)
                                     .setTitle("Action CAB")
-                                    .setMessage("Action Afficher exécutée.")
+                                    .setMessage("Option Afficher sélectionnée")
                                     .setPositiveButton("OK", null)
                                     .setNegativeButton("Annuler", null)
                                     .show()
@@ -151,12 +151,7 @@ class DashboardActivity : AppCompatActivity() {
                         true
                     }
                     R.id.action_informations -> {
-                        AlertDialog.Builder(this)
-                            .setTitle("PrésenceManager")
-                            .setMessage("Menu contextuel flottant du tableau de bord.")
-                            .setPositiveButton("OK", null)
-                            .setNegativeButton("Annuler", null)
-                            .show()
+                        afficherInfosDeveloppeur()
                         true
                     }
                     else -> false

@@ -6,11 +6,11 @@ Application Android native développée en Kotlin et XML destinée à la gestion
 
 ## 1. Présentation générale du projet
 
-PresenceManager est une application mobile conçue pour accompagner les formateurs dans la gestion quotidienne de leurs cours et de leurs séances de présence.
+PresenceManager est une solution mobile complète conçue pour accompagner les formateurs dans la gestion quotidienne de leurs cours et de leurs séances de présence.
 
 L'application permet d'accéder aux groupes, d'effectuer la prise de présence des stagiaires, de consulter l'historique des séances et de visualiser les statistiques d'assiduité à travers une interface intuitive et organisée.
 
-Ce projet est réalisé progressivement dans le cadre des travaux pratiques **TP01**, **TP02**, **TP03**, **TP04**, **TP05** et du cours **RecyclerView** du module M203.
+Ce projet est réalisé progressivement dans le cadre des travaux pratiques **TP01** à **TP08** du module M203.
 
 ---
 
@@ -24,6 +24,8 @@ Ce projet est réalisé progressivement dans le cadre des travaux pratiques **TP
 - Découvrir la Contextual Action Bar (`CAB`) et le `PopupMenu`.
 - Utiliser le composant `ListView` et comparer les adaptateurs (`ArrayAdapter` et `BaseAdapter` avec le patron `ViewHolder`).
 - Implémenter le composant performant `RecyclerView` avec son `LayoutManager` et son adaptateur personnalisé (`StagiaireAdapter`).
+- Centraliser les couleurs (`colors.xml`), textes (`strings.xml`), et créer des styles réutilisables (`TitleStyle`, Material Design - TP07).
+- Créer une vue sur mesure réutilisable sur Canvas avec dessin d'anneau et d'arc de cercle interactifs (`ProgressionView` - TP08).
 - Organiser le projet et ses ressources pour faciliter sa maintenance.
 
 ---
@@ -32,7 +34,7 @@ Ce projet est réalisé progressivement dans le cadre des travaux pratiques **TP
 
 - **IDE :** Android Studio
 - **Langage de programmation :** Kotlin
-- **Interface graphique :** XML (Android Views et Material Components)
+- **Interface graphique :** XML (Android Views, Material Components, Canvas 2D)
 - **Gestionnaire de dépendances :** Gradle
 - **Version de contrôle :** Git
 - **Hébergement du projet :** GitHub
@@ -58,7 +60,8 @@ PresenceManager/
 │   │       │   ├── StagiaireAdapter.kt
 │   │       │   ├── AppelActivity.kt
 │   │       │   ├── HistoriqueActivity.kt
-│   │       │   └── StatistiquesActivity.kt
+│   │       │   ├── StatistiquesActivity.kt
+│   │       │   └── ProgressionView.kt
 │   │       ├── res/
 │   │       │   ├── drawable/
 │   │       │   ├── layout/
@@ -66,10 +69,14 @@ PresenceManager/
 │   │       │   │   ├── activity_dashboard.xml
 │   │       │   │   ├── activity_groupes.xml
 │   │       │   │   ├── activity_stagiaires.xml
+│   │       │   │   ├── activity_statistiques.xml
 │   │       │   │   ├── item_groupe.xml
 │   │       │   │   └── item_stagiaire.xml
 │   │       │   ├── menu/
 │   │       │   └── values/
+│   │       │       ├── colors.xml
+│   │       │       ├── strings.xml
+│   │       │       └── themes.xml
 │   │       └── AndroidManifest.xml
 │   └── build.gradle.kts
 ├── screenshots/
@@ -193,23 +200,35 @@ Ce TP intègre l'utilisation d'un composant `ListView` dans `GroupesActivity` po
 
 ---
 
-### Cours M203 — Liste des stagiaires avec RecyclerView
+### TP07 — Ressources, styles et Material Design
 
 #### Présentation
-Mise en œuvre du composant haute performance `RecyclerView` pour afficher dynamiquement la liste des stagiaires dans `StagiairesActivity` selon les étapes du cours (pages 36 à 51).
+Intégration de la charte graphique Material Design, centralisation des ressources et réutilisation des styles dans l'application.
 
 #### Fonctionnalités
-1. **Dépendance Gradle :** Ajout de `implementation("androidx.recyclerview:recyclerview:1.3.2")` dans `app/build.gradle.kts`.
-2. **Modèle de données `Stagiaire.kt` :** `data class Stagiaire(val matricule: String, val nom: String, var present: Boolean)`.
-3. **Layout d'élément `item_stagiaire.xml` :** Disposition horizontale avec `txtNom` et `txtMatricule` empilés verticalement à gauche et `txtEtat` ("Présent" en vert ou "Absent" en rouge) à droite.
-4. **Adaptateur `StagiaireAdapter.kt` :**
-   - Hérite de `RecyclerView.Adapter<StagiaireAdapter.Holder>()`.
-   - Implémente `onCreateViewHolder`, `onBindViewHolder`, `getItemCount`.
-   - Clic sur une ligne (`itemView`) affichant le nom du stagiaire dans un `Toast` avec vérification de `holder.bindingAdapterPosition != RecyclerView.NO_POSITION`.
-   - Méthodes d'action : `ajouter()`, `supprimer()`, `modifierPresence()`, `tousPresents()` avec notifications ciblées (`notifyItemInserted`, `notifyItemRemoved`, `notifyItemChanged`).
-5. **Activité `StagiairesActivity.kt` :**
-   - Configure `RecyclerView` avec `LinearLayoutManager(this)`.
-   - Accessible depuis la carte *"Faire l'appel"* (`cardAppel`) du tableau de bord.
+1. **Centralisation des couleurs :** Déclaration centralisée dans `colors.xml` (`primary_dark`, `primary_orange`, `accent_red`, etc.).
+2. **Ressources textuelles :** Textes et libellés enregistrés dans `strings.xml`.
+3. **Style réutilisable :** Création du style `TitleStyle` appliqué aux titres de l'application.
+4. **Composants Material Components :**
+   - `MaterialCardView` affichant l'intitulé *"Groupes"* et le nombre *"4"*.
+   - `MaterialButton` rouge intitulé *"Valider l'appel"* (`btnValiderAppelTp07`).
+
+---
+
+### TP08 — Canvas et Vue Personnalisée (ProgressionView)
+
+#### Présentation
+Création d'un composant graphique sur mesure dessiné sur `Canvas` et intégré dans l'écran de statistiques (`StatistiquesActivity`).
+
+#### Fonctionnalités
+1. **Classe personnalisée `ProgressionView.kt` :** Hérite de `android.view.View`.
+2. **Trois objets Paint dédiés :**
+   - `paintAnneauGris` : Anneau de fond.
+   - `paintArcBleu` : Arc de cercle représentant le pourcentage de progression.
+   - `paintTexte` : Texte du pourcentage affiché au centre de la vue.
+3. **Mise à jour dynamique :**
+   - Méthode `setProgressionValeur(valeur: Int)` appelant `invalidate()`.
+   - Deux boutons interactifs (`+10 %` et `-10 %`) permettant de tester les variations en temps réel entre 0 %, 75 % et 100 %.
 
 ---
 
@@ -260,4 +279,4 @@ Adresse à ajouter comme collaborateur du dépôt :
 
 ## 9. Conclusion
 
-Les TP01 à TP05 et le cours **RecyclerView** ont permis de développer progressivement une application Android native complète avec Kotlin et XML Views.
+Les TP01 à TP08 ont permis de développer progressivement une application Android native complète, moderne et structurée avec Kotlin et XML Views.
